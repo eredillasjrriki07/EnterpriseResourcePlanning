@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/BuildingBlocks/">
+    <Project Path="ERP.Messaging/ERP.Messaging.csproj" />
+    <Project Path="src/BuildingBlocks/ERP.SharedKernel/ERP.SharedKernel.csproj" />
+  </Folder>
+  <Folder Name="/src/Host/" />
+  <Folder Name="/src/Modules/" />
+</Solution>
