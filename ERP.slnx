@@ -1,7 +1,7 @@
 <Solution>
   <Folder Name="/src/" />
   <Folder Name="/src/BuildingBlocks/">
-    <Project Path="ERP.Messaging/ERP.Messaging.csproj" />
+    <Project Path="src/BuildingBlocks/ERP.Messagingg/ERP.Messaging.csproj" Id="8fa1023d-9627-4704-89ed-d7f53f4ff449" />
     <Project Path="src/BuildingBlocks/ERP.SharedKernel/ERP.SharedKernel.csproj" />
   </Folder>
   <Folder Name="/src/Host/" />
