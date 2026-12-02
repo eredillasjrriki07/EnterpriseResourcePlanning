@@ -25,8 +25,21 @@ public static class IdentityErrors
         new("identity.invalid_scope", "The scope is not valid.", DomainErrorKind.Validation);
 
     // Not found (404)
+    public static DomainException UserNotFound() =>
+        new("identity.user_not_found", "User not found.", DomainErrorKind.NotFound);
+
+    public static DomainException RoleNotFound() =>
+        new("identity.role_not_found", "Role not found.", DomainErrorKind.NotFound);
+
+    public static DomainException SessionNotFound() =>
+        new("identity.session_not_found", "Session not found.", DomainErrorKind.NotFound);
+
     public static DomainException AssignmentNotFound() =>
         new("identity.assignment_not_found", "Role assignment not found.", DomainErrorKind.NotFound);
+
+    // Forbidden (403, generic body)
+    public static DomainException PrivilegeEscalation() =>
+        new("identity.privilege_escalation", "You can only grant permissions that you hold yourself.", DomainErrorKind.Forbidden);
 
     // Conflicts (409)
     public static DomainException SelfDeactivation() =>
@@ -41,13 +54,19 @@ public static class IdentityErrors
     public static DomainException SystemRoleProtected() =>
         new("identity.system_role_protected", "System roles can't be renamed or deleted, and the Super Admin role can't be edited.");
 
-    // Raised by the Application layer (they need database checks), kept here so codes live together
     public static DomainException EmailTaken() =>
         new("identity.email_taken", "That email is already in use.");
+
+    public static DomainException RoleNameTaken() =>
+        new("identity.role_name_taken", "A role with that name already exists.");
 
     public static DomainException LastSuperAdmin() =>
         new("identity.last_super_admin", "At least one active Super Admin must remain.");
 
     public static DomainException RoleInUse() =>
         new("identity.role_in_use", "The role is assigned to users and can't be deleted.");
+
+    // Thrown by the UnitOfWork when EF Core reports a concurrency conflict
+    public static DomainException ConcurrencyConflict() =>
+        new("identity.concurrency_conflict", "The record was changed by someone else. Reload it and try again.");
 }

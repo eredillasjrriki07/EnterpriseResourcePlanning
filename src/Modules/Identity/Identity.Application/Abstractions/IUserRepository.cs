@@ -11,5 +11,8 @@ public interface IUserRepository
     // For the "last active Super Admin" rule
     Task<int> CountActiveWithRoleAsync(Guid roleId, CancellationToken ct);
 
+    // Optimistic concurrency: the version the client last saw (from GET /users/{id})
+    void SetExpectedVersion(User user, string version);
+
     void Add(User user);
 }

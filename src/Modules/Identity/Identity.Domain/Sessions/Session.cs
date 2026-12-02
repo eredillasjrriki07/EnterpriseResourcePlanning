@@ -37,7 +37,8 @@ public sealed class Session : AggregateRoot<Guid>
         };
 
         session._refreshTokens.Add(new RefreshToken(
-            GuidV7.New(), session.Id, firstTokenHash, Min(now + tokenLifetime, session.AbsoluteExpiresAt)));
+            GuidV7.New(), session.Id, firstTokenHash, Min(now + tokenLifetime, session.AbsoluteExpiresAt)
+        ));
 
         return session;
     }
@@ -68,8 +69,7 @@ public sealed class Session : AggregateRoot<Guid>
             return new RotationResult(RotationStatus.Expired, null);
         }
 
-        var next = new RefreshToken(GuidV7.New(), Id, newHash,
-            Min(now + tokenLifetime, AbsoluteExpiresAt));
+        var next = new RefreshToken(GuidV7.New(), Id, newHash, Min(now + tokenLifetime, AbsoluteExpiresAt));
         _refreshTokens.Add(next);
 
         if (!presented.IsUsed)

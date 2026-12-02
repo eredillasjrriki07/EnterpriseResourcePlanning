@@ -10,6 +10,7 @@ public interface IRoleRepository
     Task<bool> NameExistsAsync(string name, Guid? excludingId, CancellationToken ct);
     Task<bool> IsInUseAsync(Guid roleId, CancellationToken ct); // any user has this role
 
+    void SetExpectedVersion(Role role, string version);
     void Add(Role role);
     void Remove(Role role);
 }
