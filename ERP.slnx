@@ -6,4 +6,7 @@
   </Folder>
   <Folder Name="/src/Host/" />
   <Folder Name="/src/Modules/" />
+  <Folder Name="/src/Modules/Identity/">
+    <Project Path="src/Modules/Identity/Identity.Domain/Identity.Domain.csproj" Id="77ef7482-0323-48f7-8669-55af637e9d36" />
+  </Folder>
 </Solution>
