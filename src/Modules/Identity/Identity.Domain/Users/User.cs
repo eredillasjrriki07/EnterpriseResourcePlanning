@@ -1,6 +1,8 @@
 ﻿using ERP.SharedKernel.Ids;
 using ERP.SharedKernel.Primitives;
+using Identity.Domain.Events;
 using Identity.Domain.Exceptions;
+using Identity.Domain.Scopes;
 
 namespace Identity.Domain.Users;
 
