@@ -14,5 +14,5 @@ public sealed class AuditEntry
     public string? IpAddress { get; set; } // filled by the writer
     public string? UserAgent { get; set; } // filled by the writer
     public string? CorrelationId { get; set; } // filled by the writer
-    public string? ChangesJson { get; init; } // before/after diff, for edits
+    public string? DetailsJson { get; init; }  // before/after diff, or extra details. Never secrets.
 }

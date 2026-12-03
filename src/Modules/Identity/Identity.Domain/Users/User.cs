@@ -153,8 +153,7 @@ public sealed class User : AggregateRoot<Guid>
         var assignment = new RoleAssignment(GuidV7.New(), roleId, scope);
         _roleAssignments.Add(assignment);
 
-        Raise(new RoleAssigned(GuidV7.New(), now, Id, assignment.Id, roleId,
-            scope.Type, scope.Id, actorId));
+        Raise(new RoleAssigned(GuidV7.New(), now, Id, assignment.Id, roleId, scope.Type, scope.Id, actorId));
         return assignment;
     }
 
@@ -165,8 +164,7 @@ public sealed class User : AggregateRoot<Guid>
 
         _roleAssignments.Remove(assignment);
 
-        Raise(new RoleRevoked(GuidV7.New(), now, Id, assignment.Id, assignment.RoleId,
-            assignment.Scope.Type, assignment.Scope.Id, actorId));
+        Raise(new RoleRevoked(GuidV7.New(), now, Id, assignment.Id, assignment.RoleId, assignment.Scope.Type, assignment.Scope.Id, actorId));
     }
 
     public bool HasRole(Guid roleId) => _roleAssignments.Any(a => a.RoleId == roleId);

@@ -7,6 +7,7 @@ public interface IUserRepository
     Task<User?> GetByIdAsync(Guid id, CancellationToken ct); // includes RoleAssignments
     Task<User?> GetByEmailAsync(Email email, CancellationToken ct);
     Task<bool> EmailExistsAsync(Email email, CancellationToken ct);
+    Task<bool> AnyAsync(CancellationToken ct); // are there any users at all?
 
     // For the "last active Super Admin" rule
     Task<int> CountActiveWithRoleAsync(Guid roleId, CancellationToken ct);

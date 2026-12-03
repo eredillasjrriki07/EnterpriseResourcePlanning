@@ -5,8 +5,7 @@ namespace Identity.Application.Common;
 
 public sealed class PermissionCodeParser(IPermissionCatalog catalog)
 {
-    public async Task<IReadOnlyList<PermissionCode>> ParseAsync(
-        IEnumerable<string>? codes, CancellationToken ct)
+    public async Task<IReadOnlyList<PermissionCode>> ParseAsync(IEnumerable<string>? codes, CancellationToken ct)
     {
         // PermissionCode.Create rejects badly formed codes
         var parsed = (codes ?? []).Select(PermissionCode.Create).Distinct().ToList();
