@@ -6,7 +6,8 @@ public sealed class IdentityStartup(
     PermissionCatalogSync catalogSync,
     SystemRoleSeeder roleSeeder,
     BootstrapAdminSeeder adminSeeder,
-    IUnitOfWork uow)
+    IUnitOfWork uow
+)
 {
     public async Task RunAsync(CancellationToken ct)
     {

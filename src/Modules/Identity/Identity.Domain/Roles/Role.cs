@@ -98,15 +98,17 @@ public sealed class Role : AggregateRoot<Guid>
 
     private void ReplacePermissions(HashSet<PermissionCode> newSet, Guid? actorId, DateTimeOffset now)
     {
-        var added = newSet.Except(_permissions).Select(p => p.Value).ToList();
-        var removed = _permissions.Except(newSet).Select(p => p.Value).ToList();
+        var toAdd = newSet.Except(_permissions).ToList();
+        var toRemove = _permissions.Except(newSet).ToList();
 
-        if (added.Count == 0 && removed.Count == 0) return;
+        if (toAdd.Count == 0 && toRemove.Count == 0) return;
 
-        _permissions.Clear();
-        foreach (var p in newSet) _permissions.Add(p);
+        // Only the differences are touched. Clearing the set and adding everything again would make
+        // EF Core see "delete and insert the same row" for permissions that did not change.
+        foreach (var permission in toRemove) _permissions.Remove(permission);
+        foreach (var permission in toAdd) _permissions.Add(permission);
 
-        Raise(new RolePermissionsChanged(GuidV7.New(), now, Id, actorId, added, removed));
+        Raise(new RolePermissionsChanged(GuidV7.New(), now, Id, actorId, toAdd.Select(p => p.Value).ToList(), toRemove.Select(p => p.Value).ToList()));
     }
 
     private static string NormalizeName(string? value)
