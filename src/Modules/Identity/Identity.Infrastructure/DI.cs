@@ -3,10 +3,15 @@ using ERP.Messaging.Outbox;
 using ERP.SharedKernel.Time;
 using Identity.Application.Abstractions;
 using Identity.Contracts;
+using Identity.Infrastructure.Audit;
+using Identity.Infrastructure.Caching;
 using Identity.Infrastructure.Credentials;
 using Identity.Infrastructure.Emails;
+using Identity.Infrastructure.Outbox;
 using Identity.Infrastructure.Persistence;
+using Identity.Infrastructure.Persistence.Queries;
 using Identity.Infrastructure.Persistence.Repositories;
+using Identity.Infrastructure.Startup;
 using Identity.Infrastructure.Tokens;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -29,6 +34,7 @@ public static class DI
             .ValidateOnStart();   // the app refuses to start without a signing key
 
         services.Configure<SmtpOptions>(configuration.GetSection(SmtpOptions.SectionName));
+        services.Configure<OutboxOptions>(configuration.GetSection(OutboxOptions.SectionName));
 
         // ---------- Shared building blocks ----------
         // TryAdd, because other modules register the same clock
@@ -58,40 +64,41 @@ public static class DI
         services.AddScoped<IPermissionCatalog, PermissionCatalog>();
         services.AddScoped<IPermissionStore, PermissionStore>();
 
-        // ---------- Queries (Part 2) ----------
+        // ---------- Queries ----------
         // One class serves two interfaces, so both resolve to the same instance
-        //services.AddScoped<UserReadService>();
-        //services.AddScoped<IUserDirectory>(provider => provider.GetRequiredService<UserReadService>());
-        //services.AddScoped<IUserQueries>(provider => provider.GetRequiredService<UserReadService>());
+        services.AddScoped<UserReadService>();
+        services.AddScoped<IUserDirectory>(provider => provider.GetRequiredService<UserReadService>());
+        services.AddScoped<IUserQueries>(provider => provider.GetRequiredService<UserReadService>());
 
-        //services.AddScoped<IRoleQueries, RoleQueries>();
-        //services.AddScoped<IAuditQueries, AuditQueries>();
+        services.AddScoped<IRoleQueries, RoleQueries>();
+        services.AddScoped<IAuditQueries, AuditQueries>();
 
-        // ---------- Audit (Part 2) ----------
-        //services.AddScoped<IAuditWriter, AuditWriter>();
+        // ---------- Audit ----------
+        services.AddScoped<IAuditWriter, AuditWriter>();
 
         // ---------- Credentials and security ----------
         services.AddSingleton<IPasswordHasher<CredentialRecord>, PasswordHasher<CredentialRecord>>();
         services.AddScoped<ICredentialService, CredentialService>();
-        //services.AddSingleton<IPasswordPolicy, PasswordPolicy>();                 // Part 2
-        //services.AddSingleton<ITokenService, TokenService>();                     // Part 2
-        //services.AddScoped<IOneTimeTokenService, OneTimeTokenService>();          // Part 2
+        services.AddSingleton<IPasswordPolicy, PasswordPolicy>();
+        services.AddSingleton<JwtKeys>();   // the Api also uses it, to validate tokens
+        services.AddSingleton<ITokenService, TokenService>();
+        services.AddScoped<IOneTimeTokenService, OneTimeTokenService>();
 
-        // ---------- Email (Part 2) ----------
-        //services.AddSingleton<IEmailSender, SmtpEmailSender>();
+        // ---------- Email ----------
+        services.AddSingleton<IEmailSender, SmtpEmailSender>();
 
-        // ---------- Caches (Part 2). In memory, so they must be singletons ----------
+        // ---------- Caches (in memory, so they must be singletons) ----------
         services.AddMemoryCache();
-        //services.AddSingleton<IPermissionCache, InMemoryPermissionCache>();
-        //services.AddSingleton<IRevocationCache, InMemoryRevocationCache>();
+        services.AddSingleton<IPermissionCache, InMemoryPermissionCache>();
+        services.AddSingleton<IRevocationCache, InMemoryRevocationCache>();
 
-        // ---------- Outbox (Part 2) ----------
-        //services.AddScoped<IOutbox, EfOutbox>();
-        //services.AddScoped<IEventBus, InProcessEventBus>();
-        //services.AddHostedService<OutboxProcessor>();
+        // ---------- Outbox ----------
+        services.AddScoped<IOutbox, EfOutbox>();
+        services.AddScoped<IEventBus, InProcessEventBus>();
+        services.AddHostedService<OutboxProcessor>();
 
-        // ---------- Startup work (Part 2) ----------
-        //services.AddScoped<IdentityInitializer>();
+        // ---------- Startup work ----------
+        services.AddScoped<IdentityInitializer>();
 
         return services;
     }

@@ -18,6 +18,7 @@ public sealed class OutboxMessageConfiguration : IEntityTypeConfiguration<Outbox
         builder.Property(o => o.OccurredAt).IsRequired();
         builder.Property(o => o.ProcessedAt);
         builder.Property(o => o.RetryCount);
+        builder.Property(o => o.NextAttemptAt);
         builder.Property(o => o.Error).HasMaxLength(2000);
 
         // The processor only looks at messages that are not processed yet, so index only those
