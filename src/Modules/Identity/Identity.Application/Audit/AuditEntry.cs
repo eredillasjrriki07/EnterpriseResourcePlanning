@@ -6,7 +6,7 @@ public sealed class AuditEntry
 {
     public Guid Id { get; init; } = GuidV7.New();
     public DateTimeOffset OccurredAt { get; init; }
-    public Guid? ActorId { get; init; }
+    public Guid? ActorId { get; set; }
     public string? ActorEmail { get; set; } // snapshot, filled by the writer
     public string Action { get; init; } = default!;
     public Guid? SubjectId { get; init; }

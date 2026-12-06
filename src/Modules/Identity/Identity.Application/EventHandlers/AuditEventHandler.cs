@@ -94,8 +94,7 @@ public sealed class AuditEventHandler(IAuditWriter audit) :
     // ---------- Sign-in and sessions ----------
 
     public Task HandleAsync(LoginSucceeded e, CancellationToken ct) =>
-        Write("LoginSucceeded", e.OccurredAt, e.UserId, e.UserId,
-            details: new { e.SessionId });
+        Write("LoginSucceeded", e.OccurredAt, e.UserId, e.UserId, details: new { e.SessionId });
 
     public Task HandleAsync(LoginFailed e, CancellationToken ct) =>
         Write("LoginFailed", e.OccurredAt, e.UserId, e.UserId, AuditOutcome.Failure);
@@ -104,8 +103,7 @@ public sealed class AuditEventHandler(IAuditWriter audit) :
         Write("AccountLocked", e.OccurredAt, SystemActor.Id, e.UserId);
 
     public Task HandleAsync(SessionRevoked e, CancellationToken ct) =>
-        Write("SessionRevoked", e.OccurredAt, null, e.UserId,
-            details: new { e.SessionId, e.Reason });
+        Write("SessionRevoked", e.OccurredAt, null, e.UserId, details: new { e.SessionId, e.Reason });
 
     public Task HandleAsync(RefreshTokenReuseDetected e, CancellationToken ct) =>
         Write("RefreshTokenReuseDetected", e.OccurredAt, null, e.UserId, AuditOutcome.Failure, new { e.SessionId });

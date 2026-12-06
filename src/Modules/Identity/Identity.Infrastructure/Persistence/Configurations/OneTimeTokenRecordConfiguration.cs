@@ -31,5 +31,12 @@ public sealed class OneTimeTokenRecordConfiguration : IEntityTypeConfiguration<O
             .WithMany()
             .HasForeignKey(t => t.UserId)
             .OnDelete(DeleteBehavior.Cascade);
+
+        // "Single use": if two requests use the same link at the same moment, the second save fails
+        builder.Property<uint>("xmin")
+            .HasColumnName("xmin")
+            .HasColumnType("xid")
+            .ValueGeneratedOnAddOrUpdate()
+            .IsConcurrencyToken();
     }
 }
