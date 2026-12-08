@@ -4,7 +4,9 @@
     <Project Path="src/BuildingBlocks/ERP.Messagingg/ERP.Messaging.csproj" Id="8fa1023d-9627-4704-89ed-d7f53f4ff449" />
     <Project Path="src/BuildingBlocks/ERP.SharedKernel/ERP.SharedKernel.csproj" />
   </Folder>
-  <Folder Name="/src/Host/" />
+  <Folder Name="/src/Host/">
+    <Project Path="src/Host/ERP.Api/ERP.Api.csproj" Id="ac166c3b-eb0d-4723-b6c0-5e22d88d071f" />
+  </Folder>
   <Folder Name="/src/Modules/" />
   <Folder Name="/src/Modules/Identity/">
     <Project Path="src/Modules/Identity/Identity.Api/Identity.Api.csproj" Id="9ce524b0-6899-4f7c-af27-c315002f11f5" />
