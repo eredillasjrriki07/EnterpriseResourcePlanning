@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+/* Inter is loaded in app/layout.tsx and exposed as --font-inter */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  /* Brand blue: primary buttons, links, the active item in menus */
+  --color-brand-50: #eef2fb;
+  --color-brand-100: #e3eaf8;
+  --color-brand-200: #c9d6f1;
+  --color-brand-500: #3d5fd0;
+  --color-brand-600: #2f52b8;
+  --color-brand-700: #2548a8;
+  --color-brand-800: #1d3a8a;
+
+  /* Dark navy: the module rail and the sign-in panel */
+  --color-ink-800: #1b2744;
+  --color-ink-900: #0f1729;
+
+  /* Page background and thin borders */
+  --color-canvas: #f4f5f7;
+  --color-line: #e4e7ec;
+}
+
+/* The faint grid on the sign-in panel */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
