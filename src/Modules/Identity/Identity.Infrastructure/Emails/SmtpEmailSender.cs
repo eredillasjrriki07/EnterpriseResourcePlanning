@@ -11,8 +11,7 @@ namespace Identity.Infrastructure.Emails;
 public sealed class SmtpEmailSender(
     IOptions<SmtpOptions> smtp,
     IOptions<OneTimeLinkOptions> links,
-    IOptions<LockoutPolicyOptions> lockout
-) : IEmailSender
+    IOptions<LockoutPolicyOptions> lockout) : IEmailSender
 {
     // The pages of the frontend that the links open. The frontend must serve these paths.
     private const string AcceptInvitationPath = "/accept-invitation";
@@ -20,7 +19,8 @@ public sealed class SmtpEmailSender(
 
     public Task SendInvitationAsync(string to, string displayName, string token, CancellationToken ct)
     {
-        var link = BuildLink(AcceptInvitationPath, token);
+        // The address goes in the link too, so the welcome page can show who is being activated
+        var link = BuildLink(AcceptInvitationPath, token, email: to);
         var content = EmailTemplates.Invitation(displayName, link, Describe(links.Value.InvitationLifetime));
         return SendAsync(to, displayName, content, ct);
     }
@@ -38,8 +38,12 @@ public sealed class SmtpEmailSender(
     public Task SendAccountLockedAsync(string to, string displayName, CancellationToken ct) =>
         SendAsync(to, displayName, EmailTemplates.AccountLocked(displayName, Describe(lockout.Value.Duration)), ct);
 
-    private string BuildLink(string path, string token) =>
-        $"{links.Value.FrontendBaseUrl.TrimEnd('/')}{path}?token={Uri.EscapeDataString(token)}";
+    private string BuildLink(string path, string token, string? email = null)
+    {
+        var link = $"{links.Value.FrontendBaseUrl.TrimEnd('/')}{path}?token={Uri.EscapeDataString(token)}";
+
+        return email is null ? link : $"{link}&email={Uri.EscapeDataString(email)}";
+    }
 
     private async Task SendAsync(string to, string toName, EmailContent content, CancellationToken ct)
     {
@@ -55,16 +59,14 @@ public sealed class SmtpEmailSender(
 
         // Auto picks the right mode for the port (465 or 587). Local test servers use no encryption.
         await client.ConnectAsync(
-            settings.Host, 
-            settings.Port,
+            settings.Host, settings.Port,
             settings.UseSsl ? SecureSocketOptions.Auto : SecureSocketOptions.None,
-            ct
-        );
+            ct);
 
         if (!string.IsNullOrEmpty(settings.Username))
-            await client.AuthenticateAsync(settings.Username, settings.Password!, ct);
+            await client.AuthenticateAsync(settings.Username, settings.Password, ct);
 
-        await client.SendAsync(FormatOptions.Default, message, ct);
+        await client.SendAsync(message, ct);
         await client.DisconnectAsync(true, ct);
     }
 

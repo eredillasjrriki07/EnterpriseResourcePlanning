@@ -27,3 +27,29 @@ export function longDate(date: Date): string {
 
   return `${weekday}, ${rest}`;
 }
+
+function sameDay(a: Date, b: Date): boolean {
+  return (
+    a.getFullYear() === b.getFullYear() &&
+    a.getMonth() === b.getMonth() &&
+    a.getDate() === b.getDate()
+  );
+}
+
+// "9 Dec 2026"
+export function formatDate(iso: string | null | undefined, empty = '—'): string {
+  if (!iso) return empty;
+
+  return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+// "Today, 09:12" or "30 Nov 2026, 14:20". The API sends UTC, and this shows the browser's local time.
+export function formatDateTime(iso: string | null | undefined, empty = 'Never'): string {
+  if (!iso) return empty;
+
+  const date = new Date(iso);
+  const time = date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  const day = sameDay(date, new Date()) ? 'Today' : formatDate(iso);
+
+  return `${day}, ${time}`;
+}
