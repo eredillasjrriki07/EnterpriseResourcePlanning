@@ -132,7 +132,16 @@ public sealed class UsersController : BaseApiController
         return NoContent();
     }
 
-    // DELETE /api/v1/users/{id}/sessions   (forces the user to sign in again)
+    // GET /api/v1/users/{id}/sessions   (the active sessions of another user)
+    [HttpGet("{id:guid}/sessions")]
+    [HasPermission(IdentityPermissions.SessionsRevoke)]
+    public async Task<IActionResult> GetSessions(
+        Guid id,
+        [FromServices] GetUserSessionsHandler handler,
+        CancellationToken ct) =>
+        Ok(await handler.HandleAsync(id, ct));
+
+    // DELETE /api/v1/users/{id}/sessions   (forces the user to sign in again, on every device)
     [HttpDelete("{id:guid}/sessions")]
     [HasPermission(IdentityPermissions.SessionsRevoke)]
     public async Task<IActionResult> RevokeSessions(
@@ -141,6 +150,19 @@ public sealed class UsersController : BaseApiController
         CancellationToken ct)
     {
         await handler.HandleAsync(id, ct);
+        return NoContent();
+    }
+
+    // DELETE /api/v1/users/{id}/sessions/{sessionId}   (signs out one device)
+    [HttpDelete("{id:guid}/sessions/{sessionId:guid}")]
+    [HasPermission(IdentityPermissions.SessionsRevoke)]
+    public async Task<IActionResult> RevokeSession(
+        Guid id,
+        Guid sessionId,
+        [FromServices] RevokeUserSessionByIdHandler handler,
+        CancellationToken ct)
+    {
+        await handler.HandleAsync(id, sessionId, ct);
         return NoContent();
     }
 }

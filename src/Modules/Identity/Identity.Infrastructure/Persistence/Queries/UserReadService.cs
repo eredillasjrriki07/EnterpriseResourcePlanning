@@ -1,4 +1,5 @@
-﻿using Identity.Application.Abstractions;
+﻿using ERP.SharedKernel.Time;
+using Identity.Application.Abstractions;
 using Identity.Application.Common;
 using Identity.Application.Users;
 using Identity.Contracts;
@@ -8,7 +9,7 @@ using System.Linq.Expressions;
 
 namespace Identity.Infrastructure.Persistence.Queries;
 
-public sealed class UserReadService(IdentityDbContext db) : IUserDirectory, IUserQueries
+public sealed class UserReadService(IdentityDbContext db, IClock clock) : IUserDirectory, IUserQueries
 {
     // ---------- IUserDirectory (other modules) ----------
     // Both interfaces have a GetAsync(Guid, CancellationToken) with different return types,
@@ -27,7 +28,8 @@ public sealed class UserReadService(IdentityDbContext db) : IUserDirectory, IUse
             : new UserSummary(row.Id, row.DisplayName, ToDirectoryStatus(row.Status));
     }
 
-    public async Task<IReadOnlyDictionary<Guid, UserSummary>> GetManyAsync(IEnumerable<Guid> userIds, CancellationToken ct)
+    public async Task<IReadOnlyDictionary<Guid, UserSummary>> GetManyAsync(
+        IEnumerable<Guid> userIds, CancellationToken ct)
     {
         var ids = userIds.Distinct().ToList();
 
@@ -42,8 +44,7 @@ public sealed class UserReadService(IdentityDbContext db) : IUserDirectory, IUse
 
         return rows.ToDictionary(
             row => row.Id,
-            row => new UserSummary(row.Id, row.DisplayName, ToDirectoryStatus(row.Status))
-        );
+            row => new UserSummary(row.Id, row.DisplayName, ToDirectoryStatus(row.Status)));
     }
 
     // ---------- IUserQueries (Identity's own API) ----------
@@ -58,8 +59,7 @@ public sealed class UserReadService(IdentityDbContext db) : IUserDirectory, IUse
 
             query = query.Where(u =>
                 EF.Functions.ILike(u.DisplayName, pattern, "\\") ||
-                EF.Functions.ILike(u.Email.Value, pattern, "\\")
-            );
+                EF.Functions.ILike(u.Email.Value, pattern, "\\"));
         }
 
         if (search.Status is { } status)
@@ -70,12 +70,39 @@ public sealed class UserReadService(IdentityDbContext db) : IUserDirectory, IUse
 
         var totalCount = await query.CountAsync(ct);
 
-        var items = await Order(query, search)
+        var rows = await Order(query, search)
             .ThenBy(u => u.Id)   // a stable order, so paging never repeats or skips a row
             .Skip(search.Page.Skip)
             .Take(search.Page.Size)
-            .Select(u => new UserListItem(u.Id, u.Email.Value, u.DisplayName, u.Status, u.LastLoginAt))
+            .Select(u => new
+            {
+                u.Id,
+                Email = u.Email.Value,
+                u.DisplayName,
+                u.Status,
+                u.LastLoginAt,
+                // The lockout end is kept in the credentials, in its own table
+                LockoutEnd = db.Credentials
+                    .Where(c => c.Id == u.Id)
+                    .Select(c => c.LockoutEnd)
+                    .FirstOrDefault()
+            })
             .ToListAsync(ct);
+
+        // One more query for the roles of everyone on this page
+        var roleNames = await LoadRoleNamesAsync(rows.Select(row => row.Id).ToList(), ct);
+        var now = clock.UtcNow;
+
+        var items = rows
+            .Select(row => new UserListItem(
+                row.Id,
+                row.Email,
+                row.DisplayName,
+                row.Status,
+                row.LastLoginAt,
+                roleNames.GetValueOrDefault(row.Id) ?? [],
+                ActiveLock(row.LockoutEnd, now)))
+            .ToList();
 
         return new PagedResult<UserListItem>(items, search.Page.Page, search.Page.Size, totalCount);
     }
@@ -94,6 +121,10 @@ public sealed class UserReadService(IdentityDbContext db) : IUserDirectory, IUse
                 u.MustChangePassword,
                 u.CreatedAt,
                 u.LastLoginAt,
+                LockoutEnd = db.Credentials
+                    .Where(c => c.Id == u.Id)
+                    .Select(c => c.LockoutEnd)
+                    .FirstOrDefault(),
                 Version = EF.Property<uint>(u, "xmin")   // PostgreSQL's row version, sent back in PUT /users/{id}
             })
             .FirstOrDefaultAsync(ct);
@@ -121,12 +152,41 @@ public sealed class UserReadService(IdentityDbContext db) : IUserDirectory, IUse
             user.MustChangePassword,
             user.CreatedAt,
             user.LastLoginAt,
+            ActiveLock(user.LockoutEnd, clock.UtcNow),
             assignments,
-            user.Version.ToString()
-        );
+            user.Version.ToString());
     }
 
     // ---------- Helpers ----------
+
+    // role names by user id, for a list of users
+    private async Task<Dictionary<Guid, IReadOnlyList<string>>> LoadRoleNamesAsync(
+        List<Guid> userIds, CancellationToken ct)
+    {
+        if (userIds.Count == 0)
+            return [];
+
+        var rows = await db.Set<RoleAssignment>()
+            .AsNoTracking()
+            .Where(a => userIds.Contains(EF.Property<Guid>(a, "UserId")))
+            .Join(db.Roles, a => a.RoleId, r => r.Id,
+                (a, r) => new { UserId = EF.Property<Guid>(a, "UserId"), RoleName = r.Name })
+            .ToListAsync(ct);
+
+        return rows
+            .GroupBy(row => row.UserId)
+            .ToDictionary(
+                group => group.Key,
+                group => (IReadOnlyList<string>)group
+                    .Select(row => row.RoleName)
+                    .Distinct()
+                    .Order()
+                    .ToList());
+    }
+
+    // A lockout time in the past means the account is not locked any more
+    private static DateTimeOffset? ActiveLock(DateTimeOffset? lockoutEnd, DateTimeOffset now) =>
+        lockoutEnd is { } end && end > now ? end : null;
 
     // The sort field is an enum (checked earlier), so no text from the client ever reaches the query
     private static IOrderedQueryable<User> Order(IQueryable<User> query, UserSearch search) =>
@@ -139,7 +199,8 @@ public sealed class UserReadService(IdentityDbContext db) : IUserDirectory, IUse
             _ => Sort(query, u => u.DisplayName, search.Descending)
         };
 
-    private static IOrderedQueryable<User> Sort<TKey>(IQueryable<User> query, Expression<Func<User, TKey>> key, bool descending) =>
+    private static IOrderedQueryable<User> Sort<TKey>(
+        IQueryable<User> query, Expression<Func<User, TKey>> key, bool descending) =>
         descending ? query.OrderByDescending(key) : query.OrderBy(key);
 
     // % and _ are wildcards in LIKE, so a search for "50%" must not match everything

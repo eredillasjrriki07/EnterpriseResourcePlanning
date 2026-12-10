@@ -73,6 +73,8 @@ public static class DependencyInjection
 
         // ---------- Use cases: Sessions ----------
         services.AddScoped<RevokeUserSessionsHandler>();
+        services.AddScoped<RevokeUserSessionByIdHandler>();
+        services.AddScoped<GetUserSessionsHandler>();
         services.AddScoped<RevokeMySessionHandler>();
 
         // ---------- Use cases: Roles and permissions ----------
