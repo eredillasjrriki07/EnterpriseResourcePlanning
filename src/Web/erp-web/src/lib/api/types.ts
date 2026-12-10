@@ -76,12 +76,16 @@ export interface MySession {
 
 // ---------- Users ----------
 
+// ---------- Users ----------
+
 export interface UserListItem {
   id: string;
   email: string;
   displayName: string;
   status: UserStatus;
   lastLoginAt: string | null;
+  roles: string[]; // the names of the roles the user holds
+  lockedUntil: string | null; // set only while the account is locked
 }
 
 export interface UserDetails {
@@ -92,6 +96,7 @@ export interface UserDetails {
   mustChangePassword: boolean;
   createdAt: string;
   lastLoginAt: string | null;
+  lockedUntil: string | null; // set only while the account is locked
   roleAssignments: RoleAssignmentView[];
   version: string; // sent back in PUT /users/{id}
 }
@@ -102,9 +107,26 @@ export interface InviteUserRequest {
   roleIds: string[];
 }
 
+export interface InviteUserResponse {
+  userId: string;
+}
+
 export interface UpdateUserRequest {
   displayName: string;
   version: string;
+}
+
+export interface AssignRoleResponse {
+  assignmentId: string;
+}
+
+// One active session of another user, as an administrator sees it
+export interface UserSession {
+  id: string;
+  ipAddress: string | null;
+  userAgent: string | null;
+  createdAt: string;
+  absoluteExpiresAt: string;
 }
 
 // ---------- Roles and permissions ----------
