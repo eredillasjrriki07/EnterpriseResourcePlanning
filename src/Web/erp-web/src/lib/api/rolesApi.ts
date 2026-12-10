@@ -7,6 +7,27 @@ export interface RolesQuery {
     size?: number; // the API accepts at most 100
 }
 
+export interface CreateRoleRequest {
+    name: string;
+    description: string;
+    permissions: string[];
+}
+
+export interface CreateRoleResponse {
+    roleId: string;
+}
+
+export interface UpdateRoleRequest {
+    name: string;
+    description: string;
+    version: string;
+}
+
+export interface SetRolePermissionsRequest {
+    permissions: string[];
+    version: string;
+}
+
 export const rolesApi = api.injectEndpoints({
     endpoints: (build) => ({
         getRoles: build.query<PagedResult<RoleListItem>, RolesQuery>({
@@ -38,7 +59,39 @@ export const rolesApi = api.injectEndpoints({
             },
             providesTags: ['Roles'],
         }),
+
+        createRole: build.mutation<CreateRoleResponse, CreateRoleRequest>({
+            query: (body) => ({ url: '/roles', method: 'POST', body }),
+            invalidatesTags: ['Roles'],
+        }),
+
+        // Name and description. The permissions are a separate call.
+        updateRole: build.mutation<void, { id: string } & UpdateRoleRequest>({
+            query: ({ id, ...body }) => ({ url: `/roles/${id}`, method: 'PUT', body }),
+            // The role name shows in the user lists and on the user pages, so those refresh too
+            invalidatesTags: (_result, _error, { id }) => ['Roles', { type: 'Role', id }, 'Users', 'User'],
+        }),
+
+        // Replaces the whole permission set of the role
+        setRolePermissions: build.mutation<void, { id: string } & SetRolePermissionsRequest>({
+            query: ({ id, ...body }) => ({ url: `/roles/${id}/permissions`, method: 'PUT', body }),
+            // 'Me', because the person may just have changed a role of their own
+            invalidatesTags: (_result, _error, { id }) => ['Roles', { type: 'Role', id }, 'Me'],
+        }),
+
+        deleteRole: build.mutation<void, string>({
+            query: (id) => ({ url: `/roles/${id}`, method: 'DELETE' }),
+            invalidatesTags: ['Roles'],
+        }),
     }),
 });
 
-export const { useGetRolesQuery, useGetRoleQuery, useGetRolesWithPermissionsQuery } = rolesApi;
+export const {
+    useGetRolesQuery,
+    useGetRoleQuery,
+    useGetRolesWithPermissionsQuery,
+    useCreateRoleMutation,
+    useUpdateRoleMutation,
+    useSetRolePermissionsMutation,
+    useDeleteRoleMutation,
+} = rolesApi;
