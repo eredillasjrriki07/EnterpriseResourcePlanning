@@ -60,7 +60,7 @@ export function ModuleRail() {
     const available = visibleModules(me?.permissions ?? []);
 
     return (
-        <aside className="sticky top-0 flex h-screen w-20 shrink-0 flex-col items-center bg-ink-900 py-5">
+        <aside className="sticky top-0 hidden h-screen w-20 shrink-0 flex-col items-center bg-ink-900 py-5 md:flex">
             <Link href="/" aria-label="ERP home" className="mb-6">
                 <LogoMark onDark />
             </Link>

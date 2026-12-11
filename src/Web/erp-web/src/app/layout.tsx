@@ -3,6 +3,7 @@ import { Inter } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { AuthBootstrap } from '@/components/providers/AuthBootstrap';
 import { StoreProvider } from '@/components/providers/StoreProvider';
+import { ToastHost } from '@/components/ui/ToastHost';
 import './globals.css';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
@@ -19,6 +20,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <StoreProvider>
           {/* Before anything is shown, find out whether the browser still has a session */}
           <AuthBootstrap>{children}</AuthBootstrap>
+          {/* Outside AuthBootstrap, so messages can show on every page, including the sign-in page */}
+          <ToastHost />
         </StoreProvider>
       </body>
     </html>

@@ -5,7 +5,7 @@ export default function IdentityLayout({ children }: { children: ReactNode }) {
     return (
         <>
             <IdentitySidebar />
-            <main className="min-w-0 flex-1 px-8 py-10 lg:px-12">{children}</main>
+            <main className="min-w-0 flex-1 px-4 py-6 sm:px-8 md:py-10 lg:px-12">{children}</main>
         </>
     );
 }
