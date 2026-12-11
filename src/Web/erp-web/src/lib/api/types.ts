@@ -161,8 +161,10 @@ export interface AuditLogItem {
   occurredAt: string;
   actorId: string | null;
   actorEmail: string | null;
+  actorName: string | null;
   action: string;
   subjectId: string | null;
+  subjectName: string | null;
   outcome: string;
   ipAddress: string | null;
   userAgent: string | null;

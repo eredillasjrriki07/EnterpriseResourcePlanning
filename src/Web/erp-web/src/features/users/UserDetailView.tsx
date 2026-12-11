@@ -27,6 +27,7 @@ import { RoleAssignmentsPanel } from './RoleAssignmentsPanel';
 import { AccountPanel, DeactivationPanel } from './UserInfoPanels';
 import { UserSessionsPanel } from './UserSessionsPanel';
 import { UserStatusBadge } from './UserStatusBadge';
+import { useToast } from '@/lib/hooks/useToast';
 
 function formatTime(iso: string): string {
     return new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
@@ -36,6 +37,7 @@ export function UserDetailView() {
     const { id } = useParams<{ id: string }>();
     const searchParams = useSearchParams();
     const { me, can } = usePermissions();
+    const toast = useToast();
 
     const { data: user, isLoading, isError, error, refetch } = useGetUserQuery(id);
 
@@ -59,7 +61,7 @@ export function UserDetailView() {
 
         try {
             await action();
-            setNotice(success);
+            toast.success(success);
         } catch (err) {
             setActionError(toApiError(err));
         } finally {

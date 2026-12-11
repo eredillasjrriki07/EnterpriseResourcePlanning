@@ -16,6 +16,7 @@ import { PlaceholderPanel } from '@/components/ui/PlaceholderPanel';
 import { Spinner } from '@/components/ui/Spinner';
 import { RoleEditor } from './RoleEditor';
 import { RoleList } from './RoleList';
+import { useToast } from '@/lib/hooks/useToast';
 
 function Loading() {
     return (
@@ -30,6 +31,7 @@ export function RolesView() {
     const pathname = usePathname();
     const searchParams = useSearchParams();
     const { me, can } = usePermissions();
+    const toast = useToast();
 
     const canManage = can(Permissions.RolesManage);
     const creating = canManage && searchParams.get('new') === '1';
@@ -59,6 +61,16 @@ export function RolesView() {
 
     function select(id: string) {
         router.replace(`${pathname}?role=${id}`);
+    }
+
+    function created(id: string) {
+        toast.success('Role created.');
+        select(id);
+    }
+
+    function deleted() {
+        toast.success('Role deleted.');
+        router.replace(pathname);
     }
 
     async function reload() {
@@ -109,7 +121,7 @@ export function RolesView() {
                                 catalog={catalog}
                                 held={held}
                                 canManage={canManage}
-                                onCreated={select}
+                                onCreated={created}
                                 onDeleted={() => undefined}
                                 onCancel={() => router.replace(pathname)}
                                 onReload={() => undefined}
@@ -122,7 +134,7 @@ export function RolesView() {
                                 held={held}
                                 canManage={canManage}
                                 onCreated={select}
-                                onDeleted={() => router.replace(pathname)}
+                                onDeleted={deleted}
                                 onCancel={() => undefined}
                                 onReload={reload}
                             />

@@ -1,10 +1,12 @@
 import { combineReducers, configureStore, type UnknownAction } from '@reduxjs/toolkit';
 import { api } from '@/lib/api/api';
 import authReducer, { signedOut } from './authSlice';
+import toastsReducer from './toastsSlice';
 
 const appReducer = combineReducers({
   [api.reducerPath]: api.reducer,
   auth: authReducer,
+  toasts: toastsReducer,
 });
 
 // When someone signs out, EVERYTHING is forgotten, including the cached answers of the API.
