@@ -28,6 +28,7 @@ public sealed class AuditSearchQuery
     public Guid? SubjectId { get; set; }
     public string? Action { get; set; }
     public string? Outcome { get; set; }
+    public string? Text { get; set; }
     public DateTimeOffset? From { get; set; }
     public DateTimeOffset? To { get; set; }
     public bool Descending { get; set; } = true;   // newest first
