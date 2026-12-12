@@ -56,6 +56,7 @@ public static class DependencyInjection
         services.AddScoped<ForgotPasswordHandler>();
         services.AddScoped<ResetPasswordHandler>();
         services.AddScoped<ChangePasswordHandler>();
+        services.AddScoped<CheckLinkHandler>();
 
         // ---------- Use cases: Users ----------
         services.AddScoped<InviteUserHandler>();

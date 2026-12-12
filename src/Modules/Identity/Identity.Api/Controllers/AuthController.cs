@@ -86,6 +86,18 @@ public sealed class AuthController : BaseApiController
         CancellationToken ct) =>
         FromResult(await handler.HandleAsync(request, ct));
 
+    // POST /api/v1/auth/check-link   (does the link from an email still work? Nothing is used up.)
+    // Body: { "purpose": "invitation" | "password-reset", "token": "..." }
+    // 204 when the link is good. 400 auth.invalid_link when it is not.
+    [HttpPost("check-link")]
+    [AllowAnonymous]
+    [EnableRateLimiting(RateLimitPolicies.Refresh)]
+    public async Task<IActionResult> CheckLink(
+        CheckLinkRequest request,
+        [FromServices] CheckLinkHandler handler,
+        CancellationToken ct) =>
+        FromResult(await handler.HandleAsync(request, ct));
+
     // POST /api/v1/auth/logout   (signed in. Ends the current session.)
     [HttpPost("logout")]
     [AllowWhenPasswordChangeRequired]
@@ -132,10 +144,10 @@ public sealed class AuthController : BaseApiController
         if (UsesBodyTransport())
         {
             return Ok(new TokenResponse(
-                tokens.AccessToken, 
-                tokens.AccessTokenExpiresAt, 
+                tokens.AccessToken,
+                tokens.AccessTokenExpiresAt,
                 tokens.MustChangePassword,
-                tokens.RefreshToken, 
+                tokens.RefreshToken,
                 tokens.RefreshTokenExpiresAt
             ));
         }
@@ -144,10 +156,10 @@ public sealed class AuthController : BaseApiController
         RefreshTokenCookie.Write(Response, tokens.RefreshToken, tokens.RefreshTokenExpiresAt);
 
         return Ok(new TokenResponse(
-            tokens.AccessToken, 
-            tokens.AccessTokenExpiresAt, 
+            tokens.AccessToken,
+            tokens.AccessTokenExpiresAt,
             tokens.MustChangePassword,
-            RefreshToken: null, 
+            RefreshToken: null,
             RefreshTokenExpiresAt: null
         ));
     }
