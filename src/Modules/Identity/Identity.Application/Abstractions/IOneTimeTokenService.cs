@@ -10,5 +10,9 @@ public interface IOneTimeTokenService
     // Single use. Returns the user id, or null if the token is unknown, used or expired.
     Task<Guid?> ConsumeAsync(string token, LinkPurpose purpose, CancellationToken ct);
 
+    // Looks at a token WITHOUT using it up. Returns the user id, or null if the token is unknown,
+    // used, replaced or expired. For the page that opens when someone clicks the link in an email.
+    Task<Guid?> PeekAsync(string token, LinkPurpose purpose, CancellationToken ct);
+
     Task InvalidateAllAsync(Guid userId, CancellationToken ct);
 }
