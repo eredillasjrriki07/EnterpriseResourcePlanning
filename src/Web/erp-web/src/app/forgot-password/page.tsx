@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { FreshOnVisit } from '@/components/providers/FreshOnVisit';
 import { TopBarPage } from '@/components/layout/TopBarPage';
 import { ForgotPasswordCard } from '@/features/auth/ForgotPasswordCard';
 
@@ -12,7 +13,9 @@ export default function ForgotPasswordPage() {
                 </Link>
             }
         >
-            <ForgotPasswordCard />
+            <FreshOnVisit>
+                <ForgotPasswordCard />
+            </FreshOnVisit>
         </TopBarPage>
     );
 }

@@ -42,7 +42,8 @@ export function ForgotPasswordCard() {
                     {/* The same message whether or not the account exists, so this page can't be used to find out */}
                     <Alert tone="success">
                         If an account exists for <strong>{email.trim()}</strong>, a link to choose a new password is
-                        on its way. The link works once and expires 1 hour after it was sent.
+                        on its way. The link works once and expires 1 hour after it was sent. If you ask for more than
+                        one, only the newest link works.
                     </Alert>
                 </div>
 
