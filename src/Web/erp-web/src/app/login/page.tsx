@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import { GuestGuard } from '@/components/auth/GuestGuard';
+import { FreshOnVisit } from '@/components/providers/FreshOnVisit';
 import { Logo } from '@/components/ui/Logo';
 import { LoginForm } from '@/features/auth/LoginForm';
 
@@ -35,7 +36,10 @@ export default function LoginPage() {
                             <p className="mt-2 text-slate-500">Use the email address your administrator invited.</p>
 
                             <div className="mt-8">
-                                <LoginForm />
+                                {/* A password typed here is gone when the person leaves the page and comes back */}
+                                <FreshOnVisit>
+                                    <LoginForm />
+                                </FreshOnVisit>
                             </div>
 
                             <p className="mt-8 text-sm leading-relaxed text-slate-500">

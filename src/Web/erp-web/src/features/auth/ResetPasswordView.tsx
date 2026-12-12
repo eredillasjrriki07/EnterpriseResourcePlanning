@@ -4,8 +4,12 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useResetPasswordMutation } from '@/lib/api/authApi';
+import { toApiError } from '@/lib/api/errors';
+import { useCheckLinkQuery } from '@/lib/api/linksApi';
+import { ButtonLink } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { DoneCard } from './DoneCard';
+import { CheckingLinkCard, InvalidLinkCard } from './LinkCards';
 import { SetPasswordForm } from './SetPasswordForm';
 
 export function ResetPasswordView() {
@@ -13,6 +17,15 @@ export function ResetPasswordView() {
     const token = searchParams.get('token');
     const [resetPassword] = useResetPasswordMutation();
     const [done, setDone] = useState(false);
+
+    // Is the link still good? Asked as soon as the page opens, so nobody types a password for nothing.
+    const check = useCheckLinkQuery(
+        { purpose: 'password-reset', token: token ?? '' },
+        { skip: !token, refetchOnMountOrArgChange: true },
+    );
+
+    // Only a clear "invalid link" answer blocks the form. A network problem or a busy server does not.
+    const linkIsInvalid = check.isError && toApiError(check.error).code === 'auth.invalid_link';
 
     if (!token) {
         return (
@@ -34,6 +47,30 @@ export function ResetPasswordView() {
         );
     }
 
+    if (check.isLoading) {
+        return <CheckingLinkCard />;
+    }
+
+    if (linkIsInvalid) {
+        return (
+            <InvalidLinkCard
+                title="This link is no longer valid"
+                action={
+                    <div className="flex flex-wrap items-center gap-4">
+                        <ButtonLink href="/forgot-password">Request a new link</ButtonLink>
+
+                        <Link href="/login" className="text-sm font-medium text-brand-700 hover:underline">
+                            Back to sign in
+                        </Link>
+                    </div>
+                }
+            >
+                It may have expired, it may have been replaced by a newer link, or it was already used. Request a
+                new link to choose a new password.
+            </InvalidLinkCard>
+        );
+    }
+
     return (
         <div className="flex w-full max-w-md flex-col items-center">
             <SetPasswordForm
@@ -42,7 +79,7 @@ export function ResetPasswordView() {
                 submitLabel="Reset password"
                 footnote="This link works once and expires 1 hour after it was sent."
                 passwordField="newPassword"
-                linkProblem="This reset link is no longer valid. It may have expired, or it was already used."
+                linkProblem="This reset link is no longer valid. It may have expired, it may have been replaced by a newer one, or it was already used."
                 submit={async (newPassword) => {
                     await resetPassword({ token, newPassword }).unwrap();
                 }}

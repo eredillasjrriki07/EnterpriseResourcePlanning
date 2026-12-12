@@ -3,8 +3,12 @@
 import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useAcceptInvitationMutation } from '@/lib/api/authApi';
+import { toApiError } from '@/lib/api/errors';
+import { useCheckLinkQuery } from '@/lib/api/linksApi';
+import { ButtonLink } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { DoneCard } from './DoneCard';
+import { CheckingLinkCard, InvalidLinkCard } from './LinkCards';
 import { SetPasswordForm } from './SetPasswordForm';
 
 export function AcceptInvitationView() {
@@ -13,6 +17,16 @@ export function AcceptInvitationView() {
     const email = searchParams.get('email'); // only present in links sent after the API change
     const [acceptInvitation] = useAcceptInvitationMutation();
     const [done, setDone] = useState(false);
+
+    // Is the link still good? Asked as soon as the page opens, so nobody types a password for nothing.
+    const check = useCheckLinkQuery(
+        { purpose: 'invitation', token: token ?? '' },
+        { skip: !token, refetchOnMountOrArgChange: true },
+    );
+
+    // Only a clear "invalid link" answer blocks the form. A network problem or a busy server does not:
+    // the person can still try, and the submit reports what happened.
+    const linkIsInvalid = check.isError && toApiError(check.error).code === 'auth.invalid_link';
 
     if (!token) {
         return (
@@ -28,6 +42,26 @@ export function AcceptInvitationView() {
 
     if (done) {
         return <DoneCard title="Your account is active">You can now sign in with your new password.</DoneCard>;
+    }
+
+    if (check.isLoading) {
+        return <CheckingLinkCard />;
+    }
+
+    if (linkIsInvalid) {
+        return (
+            <InvalidLinkCard
+                title="This invitation link is no longer valid"
+                action={
+                    <ButtonLink href="/login" variant="secondary">
+                        Go to sign in
+                    </ButtonLink>
+                }
+            >
+                It may have expired, it may have been replaced by a newer invitation, or it was already used. If
+                your account is not active yet, ask your administrator to send a new invitation.
+            </InvalidLinkCard>
+        );
     }
 
     return (

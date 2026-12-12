@@ -8,6 +8,7 @@ import { AccessCard } from '@/features/account/AccessCard';
 import { AccountPasswordCard } from '@/features/account/AccountPasswordCard';
 import { ProfileCard } from '@/features/account/ProfileCard';
 import { SessionsCard } from '@/features/account/SessionsCard';
+import { FreshOnVisit } from '@/components/providers/FreshOnVisit';
 
 export default function AccountPage() {
     const { me, isLoading, isError, refetch } = usePermissions();
@@ -39,7 +40,9 @@ export default function AccountPage() {
                     <div className="grid items-start gap-6 xl:grid-cols-[3fr_2fr]">
                         <div className="space-y-6">
                             <ProfileCard me={me} />
-                            <AccountPasswordCard />
+                            <FreshOnVisit>
+                                <AccountPasswordCard />
+                            </FreshOnVisit>
                         </div>
 
                         <AccessCard me={me} />
