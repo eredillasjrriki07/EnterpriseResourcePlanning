@@ -68,15 +68,16 @@ export const rolesApi = api.injectEndpoints({
         // Name and description. The permissions are a separate call.
         updateRole: build.mutation<void, { id: string } & UpdateRoleRequest>({
             query: ({ id, ...body }) => ({ url: `/roles/${id}`, method: 'PUT', body }),
-            // The role name shows in the user lists and on the user pages, so those refresh too
-            invalidatesTags: (_result, _error, { id }) => ['Roles', { type: 'Role', id }, 'Users', 'User'],
+            // Reload only when the save worked (see updateUser). The role name shows in the user lists and
+            // on the user pages, so those refresh too.
+            invalidatesTags: (_result, error, { id }) => (error ? [] : ['Roles', { type: 'Role', id }, 'Users', 'User']),
         }),
 
         // Replaces the whole permission set of the role
         setRolePermissions: build.mutation<void, { id: string } & SetRolePermissionsRequest>({
             query: ({ id, ...body }) => ({ url: `/roles/${id}/permissions`, method: 'PUT', body }),
             // 'Me', because the person may just have changed a role of their own
-            invalidatesTags: (_result, _error, { id }) => ['Roles', { type: 'Role', id }, 'Me'],
+            invalidatesTags: (_result, error, { id }) => (error ? [] : ['Roles', { type: 'Role', id }, 'Me']),
         }),
 
         deleteRole: build.mutation<void, string>({

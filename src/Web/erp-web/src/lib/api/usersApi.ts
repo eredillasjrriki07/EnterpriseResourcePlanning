@@ -39,10 +39,12 @@ export const usersApi = api.injectEndpoints({
             query: (body) => ({ url: '/users', method: 'POST', body }),
             invalidatesTags: ['Users'],
         }),
-
+        
         updateUser: build.mutation<void, { id: string } & UpdateUserRequest>({
             query: ({ id, ...body }) => ({ url: `/users/${id}`, method: 'PUT', body }),
-            invalidatesTags: (_result, _error, { id }) => ['Users', { type: 'User', id }],
+            // Reload only when the save worked. After a failed save (a conflict, for example) the screen
+            // must keep what the person typed and the message, so nothing is reloaded.
+            invalidatesTags: (_result, error, { id }) => (error ? [] : ['Users', { type: 'User', id }]),
         }),
 
         resendInvitation: build.mutation<void, string>({
