@@ -4,6 +4,7 @@ import { useState, type FormEvent } from 'react';
 import { fieldError, toApiError, type ApiError } from '@/lib/api/errors';
 import type { UserDetails } from '@/lib/api/types';
 import { useUpdateUserMutation } from '@/lib/api/usersApi';
+import { useToast } from '@/lib/hooks/useToast';
 import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
 import { Panel } from '@/components/ui/Panel';
@@ -16,23 +17,25 @@ interface ProfilePanelProps {
 }
 
 // The parent gives this panel key={user.version}, so the form starts again from the saved
-// values after every save, and after every refetch that brings a new version.
+// values after every save, and after every reload that brings a new version.
 export function ProfilePanel({ user, canEdit, onReload }: ProfilePanelProps) {
     const [updateUser, { isLoading }] = useUpdateUserMutation();
+    const toast = useToast();
     const [displayName, setDisplayName] = useState(user.displayName);
     const [error, setError] = useState<ApiError | null>(null);
-    const [saved, setSaved] = useState(false);
 
     const dirty = displayName.trim() !== user.displayName;
 
     async function onSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
         setError(null);
-        setSaved(false);
 
         try {
             await updateUser({ id: user.id, displayName: displayName.trim(), version: user.version }).unwrap();
-            setSaved(true);
+
+            // A toast, because this panel starts again when the new version arrives, and a message
+            // inside it would disappear at once
+            toast.success('Saved.');
         } catch (err) {
             setError(toApiError(err));
         }
@@ -46,8 +49,6 @@ export function ProfilePanel({ user, canEdit, onReload }: ProfilePanelProps) {
     return (
         <Panel title="Profile">
             <form onSubmit={onSubmit} className="space-y-5">
-                {saved && <Alert tone="success">Saved.</Alert>}
-
                 {conflict && (
                     <Alert
                         tone="warning"
