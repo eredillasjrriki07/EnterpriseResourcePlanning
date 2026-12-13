@@ -1,5 +1,4 @@
-# ERP: Identity & Access module
-
+# ERP System
 Identity & Access is the first module of a modular-monolith ERP. It handles who can sign in and what they may do, and every other module will check the same roles and permissions.
 
 - **Backend:** ASP.NET Core Web API, EF Core, PostgreSQL, Clean Architecture with DDD
