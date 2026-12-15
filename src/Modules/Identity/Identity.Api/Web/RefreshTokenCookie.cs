@@ -25,7 +25,7 @@ internal static class RefreshTokenCookie
     {
         HttpOnly = true,                  // JavaScript can't read it
         Secure = true,                    // sent over HTTPS only
-        SameSite = SameSiteMode.Strict,   // never sent on requests that start from another site
+        SameSite = SameSiteMode.None,   // never sent on requests that start from another site
         Path = CookiePath,
         IsEssential = true,
         Expires = expiresAt
