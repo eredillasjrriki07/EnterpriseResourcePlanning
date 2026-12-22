@@ -1,9 +1,11 @@
 ﻿using ERP.MasterData.Domain.Common;
-using ERP.MasterData.Domain.Errors;
+using ERP.MasterData.Domain.UoM;
 using ERP.SharedKernel.Ids;
 using ERP.SharedKernel.Primitives;
+using MasterData.Domain.Common;
+using MasterData.Domain.Errors;
 
-namespace ERP.MasterData.Domain.UoM;
+namespace MasterData.Domain.UoM;
 
 /// <summary>
 /// ReferenceFactor is how many reference units one of this unit equals

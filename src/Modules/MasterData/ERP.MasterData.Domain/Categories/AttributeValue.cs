@@ -1,6 +1,6 @@
 ﻿using ERP.SharedKernel.Primitives;
 
-namespace ERP.MasterData.Domain.Categories;
+namespace MasterData.Domain.Categories;
 
 /// <summary>A typed value. Exactly one slot is filled, matching the definition's data type.</summary>
 public sealed class AttributeValue : ValueObject

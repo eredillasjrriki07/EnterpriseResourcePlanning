@@ -1,7 +1,7 @@
-﻿using ERP.MasterData.Domain.Common;
-using ERP.SharedKernel.Primitives;
+﻿using ERP.SharedKernel.Primitives;
+using MasterData.Domain.Common;
 
-namespace ERP.MasterData.Domain.Items;
+namespace MasterData.Domain.Items;
 
 public sealed record ItemCreated(Guid EventId, DateTimeOffset OccurredAt, Guid ItemId, string ItemCode, ItemType ItemType)
     : DomainEvent(EventId, OccurredAt);

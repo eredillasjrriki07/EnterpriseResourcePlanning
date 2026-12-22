@@ -1,7 +1,7 @@
-﻿using ERP.MasterData.Domain.Common;
-using ERP.SharedKernel.Primitives;
+﻿using ERP.SharedKernel.Primitives;
+using MasterData.Domain.Common;
 
-namespace ERP.MasterData.Domain.UoM;
+namespace MasterData.Domain.UoM;
 
 public sealed record UnitOfMeasureChanged(Guid EventId, DateTimeOffset OccurredAt, Guid UomClassId, Guid UnitId, string UnitCode, ChangeKind Change)
     : DomainEvent(EventId, OccurredAt);

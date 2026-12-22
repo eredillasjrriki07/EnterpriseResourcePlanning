@@ -1,6 +1,6 @@
 ﻿using ERP.SharedKernel.Primitives;
 
-namespace ERP.MasterData.Domain.Common;
+namespace MasterData.Domain.Common;
 
 public abstract class CodeValueObject : ValueObject
 {

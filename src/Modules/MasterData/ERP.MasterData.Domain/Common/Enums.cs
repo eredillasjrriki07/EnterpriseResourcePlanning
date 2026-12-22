@@ -1,4 +1,4 @@
-﻿namespace ERP.MasterData.Domain.Common;
+﻿namespace MasterData.Domain.Common;
 
 public enum PartyType { Organization = 1, Person = 2 }
 public enum PartyStatus { Active = 1, Inactive = 2 }

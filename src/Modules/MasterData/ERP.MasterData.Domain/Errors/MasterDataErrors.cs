@@ -1,6 +1,6 @@
 ﻿using ERP.SharedKernel.Primitives;
 
-namespace ERP.MasterData.Domain.Errors;
+namespace MasterData.Domain.Errors;
 
 /// <summary>Domain error catalogue. Codes are prefixed "masterdata." (the permission module key is "master-data").</summary>
 public static class MasterDataErrors

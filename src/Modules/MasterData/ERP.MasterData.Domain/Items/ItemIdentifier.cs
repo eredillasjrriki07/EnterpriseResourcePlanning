@@ -1,9 +1,10 @@
 ﻿using ERP.MasterData.Domain.Common;
-using ERP.MasterData.Domain.Errors;
 using ERP.SharedKernel.Ids;
 using ERP.SharedKernel.Primitives;
+using MasterData.Domain.Common;
+using MasterData.Domain.Errors;
 
-namespace ERP.MasterData.Domain.Items;
+namespace MasterData.Domain.Items;
 
 public sealed record ItemIdentifierData(ItemIdentifierType Type, string Value, string? Scope, bool IsPrimary);
 

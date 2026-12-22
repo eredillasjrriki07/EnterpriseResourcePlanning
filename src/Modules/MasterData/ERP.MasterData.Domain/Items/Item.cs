@@ -1,10 +1,12 @@
-﻿using ERP.MasterData.Domain.Categories;
-using ERP.MasterData.Domain.Common;
-using ERP.MasterData.Domain.Errors;
+﻿using ERP.MasterData.Domain.Common;
+using ERP.MasterData.Domain.Items;
 using ERP.SharedKernel.Ids;
 using ERP.SharedKernel.Time;
+using MasterData.Domain.Categories;
+using MasterData.Domain.Common;
+using MasterData.Domain.Errors;
 
-namespace ERP.MasterData.Domain.Items;
+namespace MasterData.Domain.Items;
 
 public sealed class Item : MasterDataAggregateRoot
 {

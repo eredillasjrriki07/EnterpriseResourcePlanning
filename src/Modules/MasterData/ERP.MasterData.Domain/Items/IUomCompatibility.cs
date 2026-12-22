@@ -1,4 +1,4 @@
-﻿namespace ERP.MasterData.Domain.Items;
+﻿namespace MasterData.Domain.Items;
 
 /// <summary>
 /// Domain port implemented in Application. It answers "does an effective conversion (or same-class

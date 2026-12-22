@@ -2,7 +2,7 @@
 using ERP.SharedKernel.Ids;
 using ERP.SharedKernel.Primitives;
 
-namespace ERP.MasterData.Domain.BusinessPartners;
+namespace MasterData.Domain.BusinessPartners;
 
 /// <summary>Customer projection of a partner. Deliberately has no credit limit or receivables data (Finance owns those).</summary>
 public sealed class CustomerProfile : Entity<Guid>

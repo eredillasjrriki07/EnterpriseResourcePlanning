@@ -1,7 +1,8 @@
 ﻿using ERP.MasterData.Domain.Common;
-using ERP.MasterData.Domain.Errors;
 using ERP.SharedKernel.Ids;
 using ERP.SharedKernel.Primitives;
+using MasterData.Domain.Common;
+using MasterData.Domain.Errors;
 using System.Text.RegularExpressions;
 
 namespace ERP.MasterData.Domain.BusinessPartners;

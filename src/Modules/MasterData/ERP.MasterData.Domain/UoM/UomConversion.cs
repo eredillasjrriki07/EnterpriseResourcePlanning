@@ -1,9 +1,10 @@
 ﻿using ERP.MasterData.Domain.Common;
-using ERP.MasterData.Domain.Errors;
 using ERP.SharedKernel.Ids;
 using ERP.SharedKernel.Time;
+using MasterData.Domain.Common;
+using MasterData.Domain.Errors;
 
-namespace ERP.MasterData.Domain.UoM;
+namespace MasterData.Domain.UoM;
 
 /// <summary>
 /// Explicit, directional, effective-dated conversion: 1 From = (Numerator / Denominator) To.

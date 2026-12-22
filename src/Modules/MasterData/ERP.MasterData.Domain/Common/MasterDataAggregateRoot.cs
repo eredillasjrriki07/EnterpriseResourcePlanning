@@ -1,6 +1,6 @@
 ﻿using ERP.SharedKernel.Primitives;
 
-namespace ERP.MasterData.Domain.Common;
+namespace MasterData.Domain.Common;
 
 /// <summary>
 /// Guid v7 identity plus audit metadata (spec 4.1). Concurrency uses the PostgreSQL xmin

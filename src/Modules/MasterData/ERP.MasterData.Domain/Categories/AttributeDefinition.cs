@@ -1,11 +1,12 @@
 ﻿using ERP.MasterData.Domain.Common;
-using ERP.MasterData.Domain.Errors;
 using ERP.SharedKernel.Ids;
 using ERP.SharedKernel.Primitives;
 using ERP.SharedKernel.Time;
+using MasterData.Domain.Common;
+using MasterData.Domain.Errors;
 using System.Globalization;
 
-namespace ERP.MasterData.Domain.Categories;
+namespace MasterData.Domain.Categories;
 
 public sealed class AttributeLookupValue : Entity<Guid>
 {

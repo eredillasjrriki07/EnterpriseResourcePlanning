@@ -1,5 +1,5 @@
-﻿using ERP.MasterData.Domain.Common;
-using ERP.MasterData.Domain.Errors;
+﻿using MasterData.Domain.Common;
+using MasterData.Domain.Errors;
 using System.Text.RegularExpressions;
 
 namespace ERP.MasterData.Domain.BusinessPartners;

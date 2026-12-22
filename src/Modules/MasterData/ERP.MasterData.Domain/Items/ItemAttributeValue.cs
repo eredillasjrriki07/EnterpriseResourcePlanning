@@ -1,8 +1,8 @@
-﻿using ERP.MasterData.Domain.Categories;
-using ERP.SharedKernel.Ids;
+﻿using ERP.SharedKernel.Ids;
 using ERP.SharedKernel.Primitives;
+using MasterData.Domain.Categories;
 
-namespace ERP.MasterData.Domain.Items;
+namespace MasterData.Domain.Items;
 
 /// <summary>A typed value for one configured attribute. Kept as an entity so it can be queried and audited.</summary>
 public sealed class ItemAttributeValue : Entity<Guid>

@@ -1,8 +1,8 @@
-﻿using ERP.MasterData.Domain.Common;
-using ERP.SharedKernel.Ids;
+﻿using ERP.SharedKernel.Ids;
 using ERP.SharedKernel.Primitives;
+using MasterData.Domain.Common;
 
-namespace ERP.MasterData.Domain.BusinessPartners;
+namespace MasterData.Domain.BusinessPartners;
 
 public sealed class PartnerRole : Entity<Guid>
 {

@@ -1,9 +1,11 @@
 ﻿using ERP.MasterData.Domain.Common;
-using ERP.MasterData.Domain.Errors;
+using ERP.MasterData.Domain.UoM;
 using ERP.SharedKernel.Ids;
 using ERP.SharedKernel.Time;
+using MasterData.Domain.Common;
+using MasterData.Domain.Errors;
 
-namespace ERP.MasterData.Domain.UoM;
+namespace MasterData.Domain.UoM;
 
 /// <summary>
 /// A family of units that share a dimension (Mass, Length...). Units in the same class convert

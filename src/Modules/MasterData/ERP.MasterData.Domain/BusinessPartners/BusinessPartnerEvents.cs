@@ -1,7 +1,7 @@
-﻿using ERP.MasterData.Domain.Common;
-using ERP.SharedKernel.Primitives;
+﻿using ERP.SharedKernel.Primitives;
+using MasterData.Domain.Common;
 
-namespace ERP.MasterData.Domain.BusinessPartners;
+namespace MasterData.Domain.BusinessPartners;
 
 public sealed record BusinessPartnerCreated(Guid EventId, DateTimeOffset OccurredAt, Guid BusinessPartnerId, string PartnerCode, PartyType PartyType)
     : DomainEvent(EventId, OccurredAt);

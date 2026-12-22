@@ -1,9 +1,10 @@
 ﻿using ERP.MasterData.Domain.Common;
-using ERP.MasterData.Domain.Errors;
 using ERP.SharedKernel.Ids;
 using ERP.SharedKernel.Time;
+using MasterData.Domain.Common;
+using MasterData.Domain.Errors;
 
-namespace ERP.MasterData.Domain.Support;
+namespace MasterData.Domain.Support;
 
 /// <summary>Metadata only. The file lives in secure storage behind StorageKey (spec 4.8).</summary>
 public sealed class Attachment : MasterDataAggregateRoot

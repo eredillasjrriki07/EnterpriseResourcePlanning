@@ -1,7 +1,7 @@
-﻿using ERP.MasterData.Domain.Errors;
-using ERP.SharedKernel.Primitives;
+﻿using ERP.SharedKernel.Primitives;
+using MasterData.Domain.Errors;
 
-namespace ERP.MasterData.Domain.Items;
+namespace MasterData.Domain.Items;
 
 /// <summary>Base/inventory unit plus the units this item is sold and purchased in.</summary>
 public sealed class ItemUnitProfile : ValueObject

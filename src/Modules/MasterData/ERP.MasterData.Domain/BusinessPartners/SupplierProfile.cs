@@ -2,7 +2,7 @@
 using ERP.SharedKernel.Ids;
 using ERP.SharedKernel.Primitives;
 
-namespace ERP.MasterData.Domain.BusinessPartners;
+namespace MasterData.Domain.BusinessPartners;
 
 /// <summary>Supplier projection of a partner. No payment terms or bank accounts (Finance owns those).</summary>
 public sealed class SupplierProfile : Entity<Guid>

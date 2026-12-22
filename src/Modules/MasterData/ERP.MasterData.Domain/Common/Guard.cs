@@ -1,4 +1,4 @@
-﻿using ERP.MasterData.Domain.Errors;
+﻿using MasterData.Domain.Errors;
 using System.Text.RegularExpressions;
 
 namespace ERP.MasterData.Domain.Common;

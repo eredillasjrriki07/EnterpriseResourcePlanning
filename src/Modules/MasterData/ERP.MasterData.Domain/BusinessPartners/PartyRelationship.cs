@@ -1,9 +1,10 @@
 ﻿using ERP.MasterData.Domain.Common;
-using ERP.MasterData.Domain.Errors;
 using ERP.SharedKernel.Ids;
 using ERP.SharedKernel.Time;
+using MasterData.Domain.Common;
+using MasterData.Domain.Errors;
 
-namespace ERP.MasterData.Domain.BusinessPartners;
+namespace MasterData.Domain.BusinessPartners;
 
 /// <summary>
 /// A directed link between two partners. It is its own aggregate because it spans two partner aggregates.

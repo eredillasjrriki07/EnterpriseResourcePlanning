@@ -1,10 +1,11 @@
 ﻿using ERP.MasterData.Domain.Common;
-using ERP.MasterData.Domain.Errors;
 using ERP.SharedKernel.Ids;
 using ERP.SharedKernel.Primitives;
 using ERP.SharedKernel.Time;
+using MasterData.Domain.Common;
+using MasterData.Domain.Errors;
 
-namespace ERP.MasterData.Domain.Support;
+namespace MasterData.Domain.Support;
 
 public sealed class ImportRowResult : Entity<Guid>
 {

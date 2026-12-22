@@ -1,9 +1,11 @@
-﻿using ERP.MasterData.Domain.Common;
-using ERP.MasterData.Domain.Errors;
+﻿using ERP.MasterData.Domain.BusinessPartners;
+using ERP.MasterData.Domain.Common;
 using ERP.SharedKernel.Ids;
 using ERP.SharedKernel.Time;
+using MasterData.Domain.Common;
+using MasterData.Domain.Errors;
 
-namespace ERP.MasterData.Domain.BusinessPartners;
+namespace MasterData.Domain.BusinessPartners;
 
 public sealed class BusinessPartner : MasterDataAggregateRoot
 {

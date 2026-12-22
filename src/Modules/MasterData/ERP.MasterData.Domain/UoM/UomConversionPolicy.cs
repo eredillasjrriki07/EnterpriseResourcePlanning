@@ -1,6 +1,6 @@
-﻿using ERP.MasterData.Domain.Errors;
+﻿using MasterData.Domain.Errors;
 
-namespace ERP.MasterData.Domain.UoM;
+namespace MasterData.Domain.UoM;
 
 /// <summary>Cross-record rules for conversions that no single conversion can check on its own.</summary>
 public static class UomConversionPolicy

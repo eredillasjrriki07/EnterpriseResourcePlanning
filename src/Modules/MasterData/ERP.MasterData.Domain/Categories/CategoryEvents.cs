@@ -1,7 +1,7 @@
-﻿using ERP.MasterData.Domain.Common;
-using ERP.SharedKernel.Primitives;
+﻿using ERP.SharedKernel.Primitives;
+using MasterData.Domain.Common;
 
-namespace ERP.MasterData.Domain.Categories;
+namespace MasterData.Domain.Categories;
 
 public sealed record ItemCategoryChanged(Guid EventId, DateTimeOffset OccurredAt, Guid CategoryId, string CategoryCode, ChangeKind Change, IReadOnlyList<string> ChangedProperties)
     : DomainEvent(EventId, OccurredAt);
