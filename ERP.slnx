@@ -16,6 +16,8 @@
     <Project Path="src/Modules/Identity/Identity.Infrastructure/Identity.Infrastructure.csproj" Id="f685a57e-17ec-4aaa-af58-75aa75c2ce09" />
   </Folder>
   <Folder Name="/src/Modules/MasterData/">
-    <Project Path="src/Modules/MasterData/ERP.MasterData.Domain/MasterData.Domain.csproj" Id="eae497fc-282e-4819-a7e3-e327ab175e9e" />
+    <Project Path="src/Modules/MasterData/MasterData.Application/MasterData.Application.csproj" />
+    <Project Path="src/Modules/MasterData/MasterData.Contracts/MasterData.Contracts.csproj" />
+    <Project Path="src/Modules/MasterData/MasterData.Domain/MasterData.Domain.csproj" Id="eae497fc-282e-4819-a7e3-e327ab175e9e" />
   </Folder>
 </Solution>
