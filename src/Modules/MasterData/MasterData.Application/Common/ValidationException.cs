@@ -2,8 +2,8 @@ using ERP.SharedKernel.Primitives;
 
 namespace MasterData.Application.Common;
 
-// A DomainException, so the global exception handler already answers 400 with "validation.failed".
-// The per-field Errors need their own case in that handler when MasterData.Api is added.
+// MasterDataExceptionHandler (MasterData.Api) answers 400 with the per-field Errors. It is also a
+// DomainException, so without that handler the answer is still a 400, only without the fields.
 public sealed class ValidationException(IReadOnlyDictionary<string, string[]> errors)
     : DomainException(
         "validation.failed",
