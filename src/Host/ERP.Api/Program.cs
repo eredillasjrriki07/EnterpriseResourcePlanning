@@ -2,6 +2,7 @@ using ERP.Api.OpenApi;
 using Identity.Api;
 using Identity.Api.Authorization;
 using Identity.Infrastructure.Startup;
+using MasterData.Api;
 using Microsoft.AspNetCore.HttpOverrides;
 using Scalar.AspNetCore;
 using System.Text.Json.Serialization;
@@ -13,7 +14,12 @@ var builder = WebApplication.CreateBuilder(args);
 // The controllers of every module. Each module adds its own with AddXApi().
 builder.Services
     .AddControllers()
-    .AddIdentityApi();
+    .AddIdentityApi()
+    .AddMasterDataApi();
+
+// Everything in the Master Data module. It must come BEFORE Identity: exception handlers run in this
+// order, and Identity's handles every exception.
+builder.Services.AddMasterDataModule(builder.Configuration);
 
 // Everything in the Identity module: Application, Infrastructure, authentication,
 // authorization, error handling, rate limiting
