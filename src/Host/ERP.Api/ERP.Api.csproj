@@ -18,6 +18,7 @@
 	
   <ItemGroup>
     <ProjectReference Include="..\..\Modules\Identity\Identity.Api\Identity.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\MasterData\MasterData.Api\MasterData.Api.csproj" />
   </ItemGroup>
 
 </Project>

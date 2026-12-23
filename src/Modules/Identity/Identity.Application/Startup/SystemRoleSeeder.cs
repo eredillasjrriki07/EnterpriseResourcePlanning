@@ -34,10 +34,14 @@ public sealed class SystemRoleSeeder(
         );
 
         // Read-only: every "view" permission, which includes the audit log
+        // New copies of the codes: EF Core lets only one role own an object, so sharing them with
+        // Super Admin would leave Super Admin without them on the first start.
         await EnsureRoleAsync(
             SystemRoles.Auditor,
             "Read-only access, including the audit log.",
-            catalog.Where(code => code.Value.EndsWith(".view", StringComparison.Ordinal)),
+            catalog
+                .Where(code => code.Value.EndsWith(".view", StringComparison.Ordinal))
+                .Select(code => PermissionCode.Create(code.Value)),
             ct
         );
     }
