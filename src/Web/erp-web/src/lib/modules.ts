@@ -1,4 +1,4 @@
-import { Box, Shield, ShoppingCart, TrendingUp, type LucideIcon } from 'lucide-react';
+import { Box, Database, Shield, ShoppingCart, TrendingUp, type LucideIcon } from 'lucide-react';
 
 export interface ModuleDefinition {
   id: string;
@@ -40,6 +40,16 @@ export const modules: ModuleDefinition[] = [
     href: '/inventory',
     icon: Box,
     status: 'planned',
+  },
+  {
+    id: 'master-data',
+    name: 'Master Data',
+    railLabel: 'Master Data',
+    description: 'Partners, items, categories and units.',
+    href: '/master-data',
+    icon: Database,
+    status: 'installed',
+    permissionPrefix: 'master-data.',
   },
   {
     id: 'identity',
