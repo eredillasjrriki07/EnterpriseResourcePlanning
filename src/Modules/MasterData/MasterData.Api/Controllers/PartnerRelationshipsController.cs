@@ -11,7 +11,7 @@ public sealed class PartnerRelationshipsController : BaseApiController
 {
     // POST /api/v1/master-data/partner-relationships
     [HttpPost]
-    [HasPermission(MasterDataPermissions.BusinessPartnersUpdate)]
+    [HasPermission(MasterDataPermissions.ContactsCreate)]
     public async Task<IActionResult> Create(
         CreateRelationshipRequest request,
         [FromServices] CreateRelationshipHandler handler,
@@ -21,7 +21,7 @@ public sealed class PartnerRelationshipsController : BaseApiController
     // PUT /api/v1/master-data/partner-relationships/{id}/validity
     // The body carries the relationship's own version.
     [HttpPut("{id:guid}/validity")]
-    [HasPermission(MasterDataPermissions.BusinessPartnersUpdate)]
+    [HasPermission(MasterDataPermissions.ContactsUpdate)]
     public async Task<IActionResult> ChangeValidity(
         Guid id,
         ChangeRelationshipValidityRequest request,
@@ -34,7 +34,7 @@ public sealed class PartnerRelationshipsController : BaseApiController
 
     // DELETE /api/v1/master-data/partner-relationships/{id}
     [HttpDelete("{id:guid}")]
-    [HasPermission(MasterDataPermissions.BusinessPartnersUpdate)]
+    [HasPermission(MasterDataPermissions.ContactsDeactivate)]
     public async Task<IActionResult> Remove(
         Guid id,
         [FromServices] RemoveRelationshipHandler handler,
