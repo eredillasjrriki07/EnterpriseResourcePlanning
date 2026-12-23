@@ -91,7 +91,7 @@ public sealed class ItemDetailsController : BaseApiController
 
     // POST /api/v1/master-data/items/{itemId}/supplier-references
     [HttpPost("supplier-references")]
-    [HasPermission(MasterDataPermissions.ItemsUpdate)]
+    [HasPermission(MasterDataPermissions.SuppliersUpdate)]
     public async Task<IActionResult> AddSupplierReference(
         Guid itemId,
         CreateSupplierReferenceRequest request,
@@ -102,7 +102,7 @@ public sealed class ItemDetailsController : BaseApiController
     // PUT /api/v1/master-data/items/{itemId}/supplier-references/{referenceId}
     // The body carries the reference's own version.
     [HttpPut("supplier-references/{referenceId:guid}")]
-    [HasPermission(MasterDataPermissions.ItemsUpdate)]
+    [HasPermission(MasterDataPermissions.SuppliersUpdate)]
     public async Task<IActionResult> UpdateSupplierReference(
         Guid itemId,
         Guid referenceId,
@@ -116,7 +116,7 @@ public sealed class ItemDetailsController : BaseApiController
 
     // DELETE /api/v1/master-data/items/{itemId}/supplier-references/{referenceId}
     [HttpDelete("supplier-references/{referenceId:guid}")]
-    [HasPermission(MasterDataPermissions.ItemsUpdate)]
+    [HasPermission(MasterDataPermissions.SuppliersUpdate)]
     public async Task<IActionResult> RemoveSupplierReference(
         Guid itemId,
         Guid referenceId,
