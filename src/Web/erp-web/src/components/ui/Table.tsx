@@ -1,9 +1,22 @@
 import type { ReactNode } from 'react';
 
-export function Table({ children }: { children: ReactNode }) {
+interface TableProps {
+    children: ReactNode;
+    compact?: boolean; // less space between the columns, for a table in a part of the page
+}
+
+export function Table({ children, compact = false }: TableProps) {
     return (
-        <div className="overflow-x-auto">
-            <table className="w-full min-w-[40rem] text-left text-sm">{children}</table>
+        // relative: text that is hidden for screen readers must scroll with the table, and not widen the page
+        <div className="relative overflow-x-auto">
+            <table
+                className={`w-full text-left text-sm ${compact
+                        ? 'min-w-[32rem] [&_td:not(:first-child)]:pl-2 [&_td:not(:last-child)]:pr-2 [&_th:not(:first-child)]:pl-2 [&_th:not(:last-child)]:pr-2'
+                        : 'min-w-[40rem]'
+                    }`}
+            >
+                {children}
+            </table>
         </div>
     );
 }

@@ -27,7 +27,7 @@ export function Select({ label, compact = false, className = '', children, ...pr
 
     return (
         <div>
-            <label htmlFor={id} className="text-sm font-semibold text-ink-900">
+            <label htmlFor={id} className="block text-sm font-semibold text-ink-900">
                 {label}
             </label>
             <div className="mt-2">{select}</div>
