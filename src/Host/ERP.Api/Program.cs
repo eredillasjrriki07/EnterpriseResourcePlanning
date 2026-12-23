@@ -40,7 +40,8 @@ builder.Services.AddCors(options => options.AddDefaultPolicy(policy => policy
     .AllowAnyHeader()
     .AllowAnyMethod()
     .AllowCredentials()
-    .WithExposedHeaders("Retry-After")));   // so browser code can read it on a 429
+    // so browser code can read them: Retry-After on a 429, Content-Disposition for the name of a downloaded file
+    .WithExposedHeaders("Retry-After", "Content-Disposition")));
 
 // Behind a reverse proxy, the caller's real IP address is in a header.
 // By default only a proxy on the same machine is trusted. In production, add your proxy's address here.
